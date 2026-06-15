@@ -1,0 +1,28 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = base + '/';
+const blog = base + '/blog';
+---
+<header class="nav scrolled" id="nav" style="position:sticky;top:0;">
+  <div class="wrap nav-inner">
+    <a href={home} class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 8 5 14a7 7 0 0 0 14 0c0-6-7-12-7-12Z" fill="#f7f4ec"/></svg>
+      </span>
+      ThermiVert
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a class="lk" href={home + '#solution'}>Solution</a>
+      <a class="lk" href={home + '#financement'}>Financement</a>
+      <a class="lk" href={blog}>Blog</a>
+      <a class="lk" href={home + '#faq'}>FAQ</a>
+      <a class="lk nav-cta" href={home + '#contact'}>Tester mon éligibilité</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+<script is:inline>
+  const b = document.getElementById('burger');
+  const nl = document.getElementById('navlinks');
+  if (b && nl) { b.addEventListener('click', () => nl.classList.toggle('open')); }
+</script>

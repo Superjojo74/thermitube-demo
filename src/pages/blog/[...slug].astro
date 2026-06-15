@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fmt = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  image: post.data.image,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: 'ThermiVert' },
+};
+---
+<Base
+  title={`${post.data.title} | ThermiVert`}
+  description={post.data.description}
+  image={post.data.image}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <SiteNav />
+  <article>
+    <div class="article-hero">
+      <div class="wrap">
+        <div class="crumb"><a href={`${base}/blog`}>← Blog</a></div>
+        <div class="post-tags">{post.data.tags.map((t) => <span class="post-tag">{t}</span>)}</div>
+        <h1>{post.data.title}</h1>
+        <div class="a-meta"><span>{fmt(post.data.pubDate)}</span><span>·</span><span>Par {post.data.author}</span></div>
+      </div>
+    </div>
+    {post.data.image && (
+      <div class="article-cover"><img src={post.data.image} alt={post.data.title} /></div>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+    <div class="article-cta">
+      <div class="box">
+        <h3>Votre serre est-elle éligible à la prime CEE ?</h3>
+        <p>Recevez votre étude de financement gratuite en moins de 24 h. Sans engagement.</p>
+        <a class="btn btn-primary" href={`${base}/#contact`}>Tester mon éligibilité
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+  <SiteFooter />
+</Base>

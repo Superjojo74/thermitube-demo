@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const fmt = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title="Blog — Primes CEE & serres bioclimatiques | ThermiVert"
+  description="Tout comprendre sur les primes CEE pour les serres : aides de l'État, stockage d'eau, chauffage, précocité et rentabilité pour les maraîchers."
+>
+  <SiteNav />
+  <section class="blog-hero">
+    <div class="wrap">
+      <span class="eyebrow">Le blog ThermiVert</span>
+      <h1>Primes CEE & serres bioclimatiques</h1>
+      <p>Guides, montants d'aides et conseils concrets pour financer le chauffage de votre serre et gagner en précocité — sans y laisser votre trésorerie.</p>
+    </div>
+  </section>
+  <section class="blog-list">
+    <div class="wrap">
+      <div class="posts-grid">
+        {posts.map((p) => (
+          <article class="post-card">
+            <a class="cover" href={`${base}/blog/${p.id}`}>
+              <img src={p.data.image} alt={p.data.title} loading="lazy" />
+            </a>
+            <div class="post-body">
+              <div class="post-tags">{p.data.tags.slice(0, 2).map((t) => <span class="post-tag">{t}</span>)}</div>
+              <h2><a href={`${base}/blog/${p.id}`}>{p.data.title}</a></h2>
+              <p class="excerpt">{p.data.description}</p>
+              <div class="post-meta"><span>{fmt(p.data.pubDate)}</span></div>
+              <a class="post-readmore" href={`${base}/blog/${p.id}`}>Lire l'article
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <SiteFooter />
+</Base>

@@ -1,0 +1,41 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = base + '/';
+const blog = base + '/blog';
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href={home} class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 8 5 14a7 7 0 0 0 14 0c0-6-7-12-7-12Z" fill="#f7f4ec"/></svg></span>
+          ThermiVert
+        </a>
+        <p>Le programme national de serres bioclimatiques. Nous accompagnons les maraîchers et horticulteurs vers une énergie 100 % solaire, financée par les Certificats d'Économie d'Énergie.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Programme</h4>
+        <a href={home + '#solution'}>La solution ThermiTube</a>
+        <a href={home + '#financement'}>Financement CEE</a>
+        <a href={home + '#process'}>Votre démarche</a>
+        <a href={blog}>Blog & primes CEE</a>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <a href={blog}>Tous les articles</a>
+        <a href={home + '#faq'}>FAQ</a>
+        <a href={home + '#temoignages'}>Témoignages</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+33184800000">01 84 80 00 00</a>
+        <a href="mailto:contact@thermivert.fr">contact@thermivert.fr</a>
+        <a href={home + '#contact'}>Tester mon éligibilité</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ThermiVert — Programme serres bioclimatiques. Tous droits réservés.</span>
+      <span>Mentions légales · Politique de confidentialité · CGV</span>
+    </div>
+  </div>
+</footer>
