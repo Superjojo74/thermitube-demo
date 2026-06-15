@@ -2,7 +2,7 @@
 title: "AGRI-EQ-108 : la prime stockage d'eau pour serre bioclimatique expliquée"
 description: "Tout sur la fiche CEE AGRI-EQ-108 : équipements éligibles, conditions techniques (60 L/m², isolation), durée et démarche pour financer le stockage d'eau de votre serre."
 pubDate: 2026-06-08
-author: "ThermiVert"
+author: "MaPrimeSerre"
 image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80"
 tags: ["AGRI-EQ-108", "Stockage d'eau", "Prime CEE"]
 ---

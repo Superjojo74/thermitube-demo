@@ -1,19 +1,30 @@
 ---
+export interface Props {
+  transparent?: boolean;
+}
+const { transparent = false } = Astro.props;
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = base + '/';
 const blog = base + '/blog';
 ---
-<header class="nav scrolled" id="nav" style="position:sticky;top:0;">
+<header
+  class={`nav${transparent ? '' : ' scrolled'}`}
+  id="nav"
+  data-transparent={transparent ? 'true' : 'false'}
+  style={transparent ? '' : 'position:sticky;top:0;'}
+>
   <div class="wrap nav-inner">
     <a href={home} class="logo">
       <span class="logo-mark">
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 5 8 5 14a7 7 0 0 0 14 0c0-6-7-12-7-12Z" fill="#f7f4ec"/></svg>
       </span>
-      ThermiVert
+      MaPrimeSerre
     </a>
     <nav class="nav-links" id="navlinks">
       <a class="lk" href={home + '#solution'}>Solution</a>
       <a class="lk" href={home + '#financement'}>Financement</a>
+      <a class="lk" href={home + '#process'}>Démarche</a>
       <a class="lk" href={blog}>Blog</a>
       <a class="lk" href={home + '#faq'}>FAQ</a>
       <a class="lk nav-cta" href={home + '#contact'}>Tester mon éligibilité</a>
@@ -22,7 +33,18 @@ const blog = base + '/blog';
   </div>
 </header>
 <script is:inline>
-  const b = document.getElementById('burger');
-  const nl = document.getElementById('navlinks');
-  if (b && nl) { b.addEventListener('click', () => nl.classList.toggle('open')); }
+  (function () {
+    const nav = document.getElementById('nav');
+    const burger = document.getElementById('burger');
+    const navlinks = document.getElementById('navlinks');
+    if (burger && navlinks) {
+      burger.addEventListener('click', () => navlinks.classList.toggle('open'));
+      navlinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => navlinks.classList.remove('open')));
+    }
+    if (nav && nav.dataset.transparent === 'true') {
+      const onScroll = () => nav.classList.toggle('scrolled', document.documentElement.scrollTop > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  })();
 </script>

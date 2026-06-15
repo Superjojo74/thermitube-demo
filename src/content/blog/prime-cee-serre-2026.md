@@ -2,7 +2,7 @@
 title: "Prime CEE serre : comment financer le chauffage de votre serre en 2026"
 description: "Guide complet des primes CEE pour les serres maraîchères et horticoles : aides disponibles, montants, conditions et démarche pour financer votre équipement."
 pubDate: 2026-06-02
-author: "ThermiVert"
+author: "MaPrimeSerre"
 image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1200&q=80"
 tags: ["Prime CEE", "Financement", "Serre"]
 ---

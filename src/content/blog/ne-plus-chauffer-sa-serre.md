@@ -2,7 +2,7 @@
 title: "Comment ne plus chauffer sa serre et planter plus tôt"
 description: "Le principe de la serre bioclimatique : stocker l'énergie solaire pour chauffer sa serre sans électricité, gagner en précocité et réduire sa facture de 50 %."
 pubDate: 2026-06-12
-author: "ThermiVert"
+author: "MaPrimeSerre"
 image: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=1200&q=80"
 tags: ["Serre bioclimatique", "Précocité", "Économies"]
 ---
