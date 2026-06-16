@@ -32,6 +32,47 @@ const blog = base + '/blog';
     <div class="burger" id="burger"><span></span><span></span><span></span></div>
   </div>
 </header>
+<style>
+  .wa-fab {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: wa-pulse 2.4s infinite;
+  }
+  .wa-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.6);
+  }
+  @keyframes wa-pulse {
+    0% { box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45), 0 0 0 16px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45), 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+  @media (max-width: 600px) {
+    .wa-fab { bottom: 16px; right: 16px; width: 52px; height: 52px; }
+  }
+</style>
+<a
+  class="wa-fab"
+  href="https://wa.me/33745890142?text=Bonjour%2C%20je%20souhaite%20une%20%C3%A9tude%20gratuite%20pour%20ma%20serre."
+  target="_blank"
+  rel="noopener"
+  aria-label="Contactez-nous sur WhatsApp"
+>
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+    <path fill="#fff" d="M16.04 4C9.93 4 4.98 8.95 4.98 15.06c0 2.16.62 4.18 1.71 5.9L4.5 28l7.23-2.13a11 11 0 0 0 4.31.87h.01c6.11 0 11.06-4.95 11.06-11.06C27.12 8.95 22.16 4 16.04 4Zm6.46 15.62c-.27.77-1.58 1.48-2.18 1.53-.56.05-1.27.07-2.05-.13-.47-.12-1.08-.34-1.86-.68-3.27-1.41-5.4-4.7-5.57-4.92-.16-.22-1.33-1.76-1.33-3.36 0-1.6.84-2.39 1.14-2.71.3-.33.65-.41.87-.41.22 0 .43 0 .62.01.2.01.47-.08.73.56.27.66.92 2.26 1 2.42.08.16.13.35.03.57-.11.22-.16.35-.32.54-.16.19-.34.43-.48.57-.16.16-.33.34-.14.66.19.33.84 1.39 1.81 2.25 1.24 1.11 2.29 1.45 2.61 1.62.33.16.52.13.71-.08.19-.22.82-.96 1.04-1.29.22-.33.43-.27.73-.16.3.11 1.9.9 2.22 1.06.33.16.55.24.63.38.08.13.08.78-.19 1.55Z"/>
+  </svg>
+</a>
 <script is:inline>
   (function () {
     const nav = document.getElementById('nav');
